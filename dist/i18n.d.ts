@@ -1,0 +1,44 @@
+import { PptxPreviewLocale } from './types';
+declare const messages: {
+    readonly zh: {
+        readonly open: "打开文件";
+        readonly prev: "上一页";
+        readonly next: "下一页";
+        readonly zoomOut: "缩小";
+        readonly zoomIn: "放大";
+        readonly fit: "适应窗口";
+        readonly fullscreen: "全屏";
+        readonly search: "搜索文本";
+        readonly searchPlaceholder: "搜索幻灯片文本";
+        readonly emptyTitle: "预览 PPTX";
+        readonly emptyHint: "拖入文件，或点击打开本地 .pptx";
+        readonly loading: "正在解析并渲染…";
+        readonly errorTitle: "无法预览该文件";
+        readonly slides: "页";
+        readonly of: "/";
+        readonly noResults: "没有匹配结果";
+        readonly drop: "释放以打开 PPTX";
+    };
+    readonly en: {
+        readonly open: "Open file";
+        readonly prev: "Previous";
+        readonly next: "Next";
+        readonly zoomOut: "Zoom out";
+        readonly zoomIn: "Zoom in";
+        readonly fit: "Fit";
+        readonly fullscreen: "Fullscreen";
+        readonly search: "Search text";
+        readonly searchPlaceholder: "Search slide text";
+        readonly emptyTitle: "Preview PPTX";
+        readonly emptyHint: "Drop a file here, or open a local .pptx";
+        readonly loading: "Parsing and rendering…";
+        readonly errorTitle: "Unable to preview this file";
+        readonly slides: "slides";
+        readonly of: "/";
+        readonly noResults: "No matches";
+        readonly drop: "Drop to open PPTX";
+    };
+};
+export type MessageKey = keyof (typeof messages)['zh'];
+export declare function t(locale: PptxPreviewLocale, key: MessageKey): string;
+export {};
