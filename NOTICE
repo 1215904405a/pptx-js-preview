@@ -1,0 +1,16 @@
+pptx-js-preview
+Copyright 2026 pptx-js-preview contributors
+
+This product includes software developed for high-fidelity PPTX preview.
+
+It depends on:
+
+- @aiden0z/pptx-renderer (Apache-2.0)
+  https://github.com/aiden0z/pptx-renderer
+  Bundled third-party notices from that package still apply, including
+  mtx-decompressor (MPL-2.0), JSZip, and ECharts.
+
+Optional EMF/PDF fallback preview uses:
+
+- pdfjs-dist (Apache-2.0)
+  https://github.com/mozilla/pdf.js

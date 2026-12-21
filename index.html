@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PPTX JS Preview</title>
+    <link rel="stylesheet" href="/demo/demo.css" />
+  </head>
+  <body>
+    <header class="demo-header">
+      <div>
+        <h1>PPTX JS Preview</h1>
+        <p>本地解析 · 高还原预览 · 文件不会上传</p>
+      </div>
+      <div class="demo-actions">
+        <button id="load-sample" type="button">打开示例文稿</button>
+        <label class="demo-file">
+          选择本地 PPTX
+          <input id="file-input" type="file" accept=".pptx" />
+        </label>
+      </div>
+    </header>
+    <main id="viewer"></main>
+    <script type="module" src="/demo/main.ts"></script>
+  </body>
+</html>
