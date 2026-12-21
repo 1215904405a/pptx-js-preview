@@ -1,0 +1,78 @@
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #0f1115;
+  color: #e8eaed;
+  font-family: "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+.demo-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid #2a2e36;
+  background: #14171c;
+}
+
+.demo-header h1 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.demo-header p {
+  margin: 4px 0 0;
+  color: #9aa0a8;
+  font-size: 13px;
+}
+
+.demo-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.demo-actions button,
+.demo-file {
+  appearance: none;
+  border: 1px solid #3a404a;
+  background: #1d2128;
+  color: inherit;
+  border-radius: 8px;
+  height: 36px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  font: inherit;
+}
+
+.demo-file input {
+  display: none;
+}
+
+#viewer {
+  flex: 1;
+  min-height: 0;
+}
+
+@media (max-width: 720px) {
+  .demo-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
