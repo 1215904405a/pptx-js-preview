@@ -1,0 +1,333 @@
+.pptx-js {
+  --pptx-js-bg: #1b1d21;
+  --pptx-js-panel: #14161a;
+  --pptx-js-panel-2: #22252b;
+  --pptx-js-line: #32363e;
+  --pptx-js-text: #e8eaed;
+  --pptx-js-muted: #9aa0a8;
+  --pptx-js-accent: #4c8dff;
+  --pptx-js-accent-soft: rgba(76, 141, 255, 0.18);
+  --pptx-js-danger: #ff6b6b;
+  --pptx-js-stage: #2a2d33;
+  --pptx-js-thumb-w: 148px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  overflow: hidden;
+  color: var(--pptx-js-text);
+  background: var(--pptx-js-bg);
+  font-family: "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  position: relative;
+}
+
+.pptx-js *,
+.pptx-js *::before,
+.pptx-js *::after {
+  box-sizing: border-box;
+}
+
+.pptx-js__toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 8px 12px;
+  background: var(--pptx-js-panel);
+  border-bottom: 1px solid var(--pptx-js-line);
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.pptx-js__brand {
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  margin-right: 6px;
+  white-space: nowrap;
+}
+
+@media (max-width: 1100px) {
+  .pptx-js__brand {
+    display: none;
+  }
+}
+
+.pptx-js__file {
+  color: var(--pptx-js-muted);
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pptx-js__spacer {
+  flex: 1;
+}
+
+.pptx-js__group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pptx-js button,
+.pptx-js input[type="search"] {
+  font: inherit;
+}
+
+.pptx-js__btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--pptx-js-text);
+  height: 32px;
+  min-width: 32px;
+  padding: 0 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.pptx-js__btn:hover:not(:disabled) {
+  background: var(--pptx-js-panel-2);
+}
+
+.pptx-js__btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.pptx-js__btn--primary {
+  background: var(--pptx-js-accent);
+  color: #fff;
+}
+
+.pptx-js__btn--primary:hover:not(:disabled) {
+  background: #3b7cf0;
+}
+
+.pptx-js__page {
+  min-width: 72px;
+  text-align: center;
+  color: var(--pptx-js-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.pptx-js__zoom {
+  min-width: 48px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.pptx-js__search {
+  width: 148px;
+  height: 32px;
+  border: 1px solid var(--pptx-js-line);
+  border-radius: 8px;
+  background: var(--pptx-js-panel-2);
+  color: var(--pptx-js-text);
+  padding: 0 10px;
+  outline: none;
+}
+
+.pptx-js__search:focus {
+  border-color: var(--pptx-js-accent);
+}
+
+.pptx-js__body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.pptx-js__thumbs {
+  width: calc(var(--pptx-js-thumb-w) + 28px);
+  flex-shrink: 0;
+  overflow: auto;
+  background: var(--pptx-js-panel);
+  border-right: 1px solid var(--pptx-js-line);
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pptx-js__thumb {
+  appearance: none;
+  border: 2px solid transparent;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+}
+
+.pptx-js__thumb-frame {
+  width: var(--pptx-js-thumb-w);
+  aspect-ratio: 16 / 9;
+  background: #fff;
+  overflow: hidden;
+  border-radius: 4px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  position: relative;
+}
+
+.pptx-js__thumb-index {
+  display: block;
+  margin-top: 4px;
+  color: var(--pptx-js-muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.pptx-js__thumb.is-active .pptx-js__thumb-frame {
+  outline: 2px solid var(--pptx-js-accent);
+  outline-offset: 1px;
+}
+
+.pptx-js__thumb.is-active .pptx-js__thumb-index {
+  color: var(--pptx-js-text);
+}
+
+.pptx-js__stage {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  background:
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.04), transparent 42%),
+    var(--pptx-js-stage);
+}
+
+.pptx-js__viewport {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  padding: 16px;
+}
+
+.pptx-js__canvas {
+  width: 100%;
+  min-height: 100%;
+}
+
+.pptx-js__overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  background: rgba(20, 22, 26, 0.72);
+  z-index: 2;
+}
+
+.pptx-js__overlay[hidden],
+.pptx-js[data-state="ready"] .pptx-js__overlay--empty,
+.pptx-js[data-state="ready"] .pptx-js__overlay--loading,
+.pptx-js[data-state="loading"] .pptx-js__overlay--empty,
+.pptx-js[data-state="error"] .pptx-js__overlay--empty,
+.pptx-js[data-state="empty"] .pptx-js__overlay--loading,
+.pptx-js[data-state="empty"] .pptx-js__overlay--error,
+.pptx-js[data-state="loading"] .pptx-js__overlay--error,
+.pptx-js[data-state="error"] .pptx-js__overlay--loading,
+.pptx-js[data-state="ready"] .pptx-js__overlay--error {
+  display: none;
+}
+
+.pptx-js__card {
+  max-width: 420px;
+}
+
+.pptx-js__card h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 650;
+}
+
+.pptx-js__card p {
+  margin: 0 0 16px;
+  color: var(--pptx-js-muted);
+}
+
+.pptx-js__error {
+  color: var(--pptx-js-danger);
+  word-break: break-word;
+}
+
+.pptx-js__status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 32px;
+  padding: 0 12px;
+  background: var(--pptx-js-panel);
+  border-top: 1px solid var(--pptx-js-line);
+  color: var(--pptx-js-muted);
+  flex-shrink: 0;
+}
+
+.pptx-js.is-drop-target::after {
+  content: attr(data-drop-label);
+  position: absolute;
+  inset: 10px;
+  border: 2px dashed var(--pptx-js-accent);
+  border-radius: 12px;
+  background: var(--pptx-js-accent-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.pptx-js__file-input {
+  display: none;
+}
+
+.pptx-js--no-toolbar .pptx-js__toolbar,
+.pptx-js--no-thumbs .pptx-js__thumbs,
+.pptx-js--no-status .pptx-js__status,
+.pptx-js--list .pptx-js__thumbs {
+  display: none;
+}
+
+.pptx-js:fullscreen {
+  width: 100vw;
+  height: 100vh;
+}
+
+@media (max-width: 800px) {
+  .pptx-js__body {
+    flex-direction: column;
+  }
+
+  .pptx-js__thumbs {
+    width: 100%;
+    height: 118px;
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: hidden;
+    border-right: 0;
+    border-bottom: 1px solid var(--pptx-js-line);
+  }
+
+  .pptx-js__thumb {
+    flex: 0 0 auto;
+  }
+
+  .pptx-js__search {
+    width: 120px;
+  }
+
+  .pptx-js__file {
+    display: none;
+  }
+}
